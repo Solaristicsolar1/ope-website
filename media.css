@@ -1,0 +1,296 @@
+/* ============================================================
+   MEDIA QUERIES — Portfolio Site
+   Strategy: desktop-first (base styles are for large screens)
+   Breakpoints:
+     tablet  → max-width: 1024px
+     mobile  → max-width: 600px
+   ============================================================ */
+
+/* ─────────────────────────────────────────────────────────────
+   BASE FIXES — no breakpoint, paste above the media queries
+   in home.css (replace your existing h1/h2 font-size lines)
+───────────────────────────────────────────────────────────── */
+
+h1 {
+  font-size: var(--font-h1);
+}
+
+h2 {
+  font-size: var(--font-h2);
+}
+
+/* Hero height — dvh for accurate mobile viewport */
+.hero-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Hero headline — fluid scaling, no breakpoint needed */
+.hero-content h1 {
+  font-size: clamp(3.2rem, 8vw, 7rem);
+}
+
+/* Hero description — fluid scaling */
+.hero-content .description {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+}
+
+/* ─────────────────────────────────────────
+   TABLET  (601px – 1024px)
+───────────────────────────────────────── */
+@media (max-width: 1024px) {
+  /* --- Typography scale --- */
+  :root {
+    --font-h2: 3.8rem;
+    --font-h3: 3rem;
+  }
+
+  /* --- Hero --- */
+  .hero-section {
+    margin-bottom: 8rem;
+  }
+
+  .hero-content {
+    max-width: 640px;
+  }
+
+  /* --- Philosophy --- */
+  .philosophy-content {
+    gap: 5rem;
+    margin-bottom: 12rem;
+  }
+
+  /* --- Featured work --- */
+  .featured-section {
+    margin-bottom: 8rem;
+  }
+
+  .work-grid {
+    row-gap: 7rem;
+  }
+
+  /* Large cards shrink a bit so they don't dominate at this width */
+  .card-large .work-image-wrapper,
+  .card-wide .work-image-wrapper {
+    height: 300px;
+  }
+
+  .card-tall .work-image-wrapper,
+  .card-square .work-image-wrapper {
+    height: 260px;
+  }
+
+  /* --- Journal --- */
+  .journal-section {
+    padding: 8rem 0;
+  }
+
+  .journal-header {
+    margin-bottom: 4rem;
+  }
+
+  /* --- Footer --- */
+  .footer-section {
+    padding: 8rem 0;
+  }
+
+  /* --- CTA section --- */
+  .contact-cta {
+    padding: 10rem 2rem;
+  }
+}
+
+/* ─────────────────────────────────────────
+   MOBILE  (≤ 600px)
+───────────────────────────────────────── */
+@media (max-width: 600px) {
+  /* --- Typography scale --- */
+  :root {
+    --font-h2: 2.8rem;
+    --font-h3: 2.4rem;
+    --font-h4: 2.4rem;
+    --font-paragraph: 1.6rem;
+    --font-sm: 1.4rem;
+  }
+
+  /* ── HEADER / NAV ── */
+
+  /* Collapse the nav links — hide them on mobile */
+  .ul-flex {
+    display: none;
+    /* swap for a hamburger menu when you're ready */
+  }
+
+  .nav-flex-header {
+    justify-content: space-between;
+  }
+
+  /* Keep the HIRE button but make it compact */
+  .btn-primary {
+    padding: 0.8rem 2rem;
+    font-size: var(--font-vs);
+  }
+
+  /* ── HERO SECTION ── */
+
+  .hero-section {
+    margin-bottom: 6rem;
+    /* align-items stays center — hero feels full like desktop */
+  }
+
+  /* Stronger bottom fade so text is readable over the image */
+  .overlay {
+    background: linear-gradient(
+      to top,
+      #ffffff 15%,
+      transparent 65%,
+      transparent 100%
+    );
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding: 2rem;
+  }
+
+  .hero-content .description {
+    max-width: 100%;
+    margin-bottom: 2.4rem;
+  }
+
+  /* Stack the two CTA buttons vertically */
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  /* Remove the right margin used for inline spacing */
+  .hero-actions .adjust {
+    margin-right: 0;
+  }
+
+  .btn-primary-hero,
+  .btn-secondary-plain-hero {
+    text-align: center;
+    width: fit-content;
+    padding: 1.2rem 3rem;
+  }
+
+  /* ── PHILOSOPHY SECTION ── */
+
+  .philosophy-content {
+    flex-direction: column;
+    gap: 3rem;
+    margin-bottom: 8rem;
+    padding: 0 1.6rem;
+  }
+
+  .text .description {
+    padding-right: 0;
+  }
+
+  /* ── FEATURED WORK SECTION ── */
+
+  .featured-section {
+    margin-bottom: 6rem;
+  }
+
+  /* Header row stacks so the "ALL PROJECTS" link doesn't get cramped */
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+    margin-bottom: 3rem;
+  }
+
+  /* Collapse the asymmetric 3-col grid into a single column */
+  .work-grid {
+    grid-template-columns: 1fr;
+    row-gap: 4rem;
+  }
+
+  .card-large,
+  .card-tall,
+  .card-square,
+  .card-wide {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  /* All cards get the same image height on mobile */
+  .card-large .work-image-wrapper,
+  .card-wide .work-image-wrapper,
+  .card-tall .work-image-wrapper,
+  .card-square .work-image-wrapper {
+    height: 280px;
+  }
+
+  /* ── JOURNAL SECTION ── */
+
+  .journal-section {
+    padding: 6rem 0;
+  }
+
+  .journal-header {
+    margin-bottom: 3rem;
+  }
+
+  .journal-header p {
+    max-width: 100%;
+  }
+
+  /* Stack date / title / arrow instead of forcing them on one line */
+  .journal-post-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 2rem 0;
+  }
+
+  .journal-title {
+    padding: 0;
+    font-size: 2rem;
+  }
+
+  .journal-arrow {
+    align-self: flex-end;
+  }
+
+  /* ── CONTACT CTA ── */
+
+  .contact-cta {
+    padding: 8rem 2rem;
+    gap: 3.5rem;
+  }
+
+  .contact-cta h2 {
+    text-align: center;
+    font-size: 3.2rem;
+  }
+
+  /* Stack the email / location info on mobile */
+  .contact-cta__flex {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+
+  .footer-section {
+    padding: 6rem 0;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+}
